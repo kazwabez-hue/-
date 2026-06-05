@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Питание для тренеров: неочевидные факты</title>
+  <style>
+    :root {
+      --primary-red: #b91c1c;
+      --dark: #111111;
+      --dark-soft: #181818;
+      --dark-card: #202020;
+      --white: #ffffff;
+      --muted: #d4d4d4;
+      --muted-2: #a3a3a3;
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at top left, rgba(185, 28, 28, 0.35), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(185, 28, 28, 0.2), transparent 28rem),
+        linear-gradient(135deg, #050505 0%, var(--dark) 45%, #171717 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .presentation {
+      width: min(1100px, 100%);
+    }
+
+    .slide-shell {
+      position: relative;
+      min-height: min(680px, calc(100vh - 145px));
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.07), transparent 32%),
+        linear-gradient(180deg, var(--dark-soft), #0b0b0b);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .slide-shell::before,
+    .slide-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: var(--primary-red);
+      opacity: 0.2;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    .slide-shell::before {
+      width: 260px;
+      height: 260px;
+      top: -120px;
+      right: -70px;
+    }
+
+    .slide-shell::after {
+      width: 180px;
+      height: 180px;
+      bottom: -80px;
+      left: -50px;
+    }
+
+    .slide {
+      display: none;
+      min-height: inherit;
+      padding: clamp(28px, 6vw, 72px);
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(22px, 4vw, 42px);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeIn 220ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 6px solid var(--primary-red);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(0, 0, 0, 0.42);
+      font-size: clamp(0.8rem, 1.4vw, 0.98rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary-red);
+      box-shadow: 0 0 18px rgba(185, 28, 28, 0.9);
+    }
+
+    .brand.bottom {
+      align-self: flex-end;
+    }
+
+    .content {
+      width: min(860px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .kicker {
+      margin: 0 0 16px;
+      color: var(--muted-2);
+      font-size: clamp(0.82rem, 1.8vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      color: var(--primary-red);
+      font-weight: 950;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.45rem, 8vw, 6.2rem);
+      letter-spacing: -0.06em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 6vw, 4.8rem);
+      letter-spacing: -0.045em;
+    }
+
+    .subtitle {
+      width: min(760px, 100%);
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 2.6vw, 1.65rem);
+      line-height: 1.45;
+    }
+
+    .fact-card {
+      margin: 28px auto 0;
+      padding: clamp(22px, 4vw, 40px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background:
+        linear-gradient(135deg, rgba(185, 28, 28, 0.18), transparent 46%),
+        var(--dark-card);
+    }
+
+    .fact-card p {
+      margin: 0;
+      color: #f5f5f5;
+      font-size: clamp(1.18rem, 3vw, 2rem);
+      line-height: 1.38;
+      font-weight: 700;
+    }
+
+    .fact-card strong {
+      color: var(--white);
+      background: linear-gradient(transparent 58%, rgba(185, 28, 28, 0.62) 58%);
+    }
+
+    .coach-note {
+      margin: 20px auto 0;
+      width: min(720px, 100%);
+      color: var(--muted-2);
+      font-size: clamp(0.95rem, 2vw, 1.14rem);
+      line-height: 1.55;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      min-width: 144px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 14px 20px;
+      color: var(--white);
+      background: var(--primary-red);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 160ms ease, opacity 160ms ease, background 160ms ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #991b1b;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.38;
+      background: #3f3f46;
+    }
+
+    .counter {
+      min-width: 74px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .hint {
+      margin-top: 12px;
+      color: var(--muted-2);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 14px;
+      }
+
+      .slide-shell {
+        min-height: calc(100vh - 155px);
+        border-radius: 24px;
+      }
+
+      .slide {
+        padding: 24px 18px;
+      }
+
+      .fact-card {
+        border-radius: 20px;
+      }
+
+      .controls {
+        gap: 10px;
+      }
+
+      button {
+        min-width: 122px;
+        padding: 12px 14px;
+        font-size: 0.94rem;
+      }
+
+      .hint {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="presentation" aria-label="Презентация о питании для тренеров">
+    <section class="slide-shell">
+      <article class="slide active" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Краткая выжимка</p>
+          <h1>Питание для тренеров: неочевидные факты</h1>
+          <p class="subtitle">18 слайдов о мифах, нюансах и практичных формулировках для общения с клиентами.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 1</p>
+          <h2>Белок после тренировки</h2>
+          <div class="fact-card">
+            <p><strong>Анаболическое окно</strong> длится не 30 минут: повышенная чувствительность мышц к белку может сохраняться до 24 часов.</p>
+          </div>
+          <p class="coach-note">Для клиента важнее добрать суточную норму белка и распределить ее по приемам пищи, чем пить шейк в раздевалке любой ценой.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 2</p>
+          <h2>Жиры не делают толстыми</h2>
+          <div class="fact-card">
+            <p>Решает <strong>общая калорийность</strong> и качество жиров: омега-3 поддерживают здоровье, а трансжиры повышают риски.</p>
+          </div>
+          <p class="coach-note">Полезная тактика: не запрещать жиры, а учить отличать рыбу, орехи и масла от фастфуда и промышленной выпечки.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 3</p>
+          <h2>Углеводы вечером</h2>
+          <div class="fact-card">
+            <p>Они не превращаются в жир из-за времени на часах, если <strong>суточная калорийность</strong> и расход энергии остаются под контролем.</p>
+          </div>
+          <p class="coach-note">Вечерние углеводы могут даже улучшать сон и соблюдение плана, если вписаны в рацион.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 4</p>
+          <h2>Вода с лимоном</h2>
+          <div class="fact-card">
+            <p>Она не ускоряет метаболизм значимо, но может помочь пить больше воды за счет <strong>вкуса и ритуала</strong>.</p>
+          </div>
+          <p class="coach-note">Если привычка безопасна и повышает гидратацию, ее можно оставить без обещаний про «жиросжигание».</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 5</p>
+          <h2>Глютен не враг всем</h2>
+          <div class="fact-card">
+            <p>Глютен действительно вреден при целиакии, но для большинства людей это просто <strong>белок злаков</strong>.</p>
+          </div>
+          <p class="coach-note">Без медицинских показаний исключение глютена часто сужает рацион и не дает отдельного преимущества для формы.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 6</p>
+          <h2>Перекусы каждые 2 часа</h2>
+          <div class="fact-card">
+            <p>Частые приемы пищи не «разгоняют» метаболизм. Главнее <strong>суточная норма</strong>, белок, клетчатка и удобство режима.</p>
+          </div>
+          <p class="coach-note">Кому-то подходят 3 приема, кому-то 5: выбирайте структуру, которую клиент реально удержит.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 7</p>
+          <h2>Красное мясо умеренно</h2>
+          <div class="fact-card">
+            <p>Умеренное потребление красного мяса, например <strong>1-2 раза в неделю</strong>, не равно автоматическому росту онкорисков.</p>
+          </div>
+          <p class="coach-note">Контекст важен: порции, способ приготовления, овощи в рационе и доля переработанного мяса.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 8</p>
+          <h2>Сыроедение не детокс</h2>
+          <div class="fact-card">
+            <p>Сыроедение не «выводит токсины»: детоксикацией занимается организм, прежде всего <strong>печень и почки</strong>.</p>
+          </div>
+          <p class="coach-note">Ценность овощей и фруктов реальна, но магические детокс-обещания лучше заменять разговором о клетчатке и микронутриентах.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 9</p>
+          <h2>Соль не всегда вредна</h2>
+          <div class="fact-card">
+            <p>Спортсменам, людям на низкоуглеводном рационе и в жару иногда нужно больше <strong>натрия</strong> из-за потерь жидкости.</p>
+          </div>
+          <p class="coach-note">Ограничения соли важны при отдельных медицинских состояниях, но универсальный запрет не подходит всем.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 10</p>
+          <h2>Протеиновый батончик</h2>
+          <div class="fact-card">
+            <p>Часто это почти <strong>конфета с добавками</strong>: сахарные спирты, глазурь и высокая калорийность могут маскироваться словом protein.</p>
+          </div>
+          <p class="coach-note">Батончик удобен в дороге, но базой лучше оставить обычную еду: творог, йогурт, яйца, мясо, рыбу, бобовые.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 11</p>
+          <h2>Антиоксиданты в таблетках</h2>
+          <div class="fact-card">
+            <p>Высокие дозы добавок могут мешать адаптации: они гасят <strong>оксидативный стресс</strong>, который нужен как сигнал для роста.</p>
+          </div>
+          <p class="coach-note">Еда с антиоксидантами полезна, а вот мегадозы витаминов после каждой тренировки не всегда помогают прогрессу.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 12</p>
+          <h2>Веганство требует контроля</h2>
+          <div class="fact-card">
+            <p>При растительном рационе нужно отслеживать <strong>B12, железо, омега-3</strong>, йод, кальций и общий белок.</p>
+          </div>
+          <p class="coach-note">Веганский рацион может быть спортивным, если он спланирован, а не построен только на исключениях.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 13</p>
+          <h2>Кофеин и гидратация</h2>
+          <div class="fact-card">
+            <p>Умеренный кофе не обезвоживает: <strong>3-4 чашки</strong> у большинства людей учитываются в водный баланс.</p>
+          </div>
+          <p class="coach-note">Главный вопрос не «сушит ли кофе», а переносимость, сон, тревожность и общий объем кофеина за день.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 14</p>
+          <h2>Грейпфрут и лекарства</h2>
+          <div class="fact-card">
+            <p>Грейпфрут влияет на печеночные ферменты и может менять концентрацию <strong>некоторых препаратов</strong> в крови.</p>
+          </div>
+          <p class="coach-note">Если клиент принимает лекарства, особенно регулярно, безопаснее уточнить совместимость у врача или в инструкции.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Факт 15</p>
+          <h2>Яйца и холестерин</h2>
+          <div class="fact-card">
+            <p>Холестерин из яиц у большинства людей почти не повышает холестерин крови; чаще сильнее влияют <strong>насыщенные жиры</strong>.</p>
+          </div>
+          <p class="coach-note">Яйца могут быть частью рациона, если учитывать общий пищевой паттерн и индивидуальные медицинские ограничения.</p>
+        </div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="content">
+          <p class="kicker">Факт 16</p>
+          <h2>Еда после 20:00</h2>
+          <div class="fact-card">
+            <p>Поздний прием пищи не вреден сам по себе, если он вписывается в <strong>КБЖУ</strong> и не ухудшает качество сна.</p>
+          </div>
+          <p class="coach-note">Для части клиентов поздний ужин помогает режиму, для других провоцирует переедание: решает поведение, а не час.</p>
+        </div>
+        <div class="brand bottom">WORLDCLASS</div>
+      </article>
+
+      <article class="slide" data-slide>
+        <div class="brand">WORLDCLASS</div>
+        <div class="content">
+          <p class="kicker">Финал</p>
+          <h2>Возьми эти факты в работу</h2>
+          <div class="fact-card">
+            <p>Тренируй знания, а не мифы. Сильный тренер объясняет питание <strong>точно, спокойно и применимо</strong>.</p>
+          </div>
+          <p class="subtitle">WORLDCLASS</p>
+        </div>
+      </article>
+    </section>
+
+    <nav class="controls" aria-label="Навигация по слайдам">
+      <button type="button" id="prevBtn" aria-label="Предыдущий слайд">◀ Назад</button>
+      <div class="counter" id="counter" aria-live="polite">1/18</div>
+      <button type="button" id="nextBtn" aria-label="Следующий слайд">Вперед ▶</button>
+    </nav>
+    <p class="hint">Используйте клавиши ← и → или кнопки навигации.</p>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll("[data-slide]"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("counter");
+    let currentSlide = 0;
+
+    function renderSlide(index) {
+      currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === currentSlide);
+      });
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      counter.textContent = `${currentSlide + 1}/${slides.length}`;
+    }
+
+    prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        renderSlide(currentSlide - 1);
+      }
+
+      if (event.key === "ArrowRight") {
+        renderSlide(currentSlide + 1);
+      }
+    });
+
+    renderSlide(currentSlide);
+  </script>
+</body>
+</html>
